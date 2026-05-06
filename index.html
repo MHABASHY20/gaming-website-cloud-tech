@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game Library & Reviews API</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f0f1a; color: #e2e2e2; }
+    header { background: #1a1a2e; padding: 48px 32px 40px; border-bottom: 1px solid #2a2a3e; }
+    .badge { display: inline-block; background: rgba(74,222,128,0.15); color: #4ade80; border: 1px solid rgba(74,222,128,0.3); border-radius: 20px; padding: 4px 14px; font-size: 12px; margin-bottom: 16px; }
+    h1 { font-size: 32px; font-weight: 600; color: #fff; margin-bottom: 12px; }
+    .subtitle { color: #9ca3af; font-size: 15px; line-height: 1.7; max-width: 600px; margin-bottom: 24px; }
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { padding: 10px 20px; border-radius: 8px; font-size: 14px; text-decoration: none; font-weight: 500; }
+    .btn-white { background: #fff; color: #1a1a2e; }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    main { max-width: 900px; margin: 0 auto; padding: 40px 32px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+    .stat { background: #1a1a2e; border: 1px solid #2a2a3e; border-radius: 10px; padding: 20px; text-align: center; }
+    .stat-value { font-size: 28px; font-weight: 600; color: #fff; }
+    .stat-label { font-size: 13px; color: #6b7280; margin-top: 4px; }
+    section { margin-bottom: 48px; }
+    h2 { font-size: 18px; font-weight: 500; color: #fff; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #2a2a3e; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; color: #6b7280; font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; padding: 0 16px 12px 0; }
+    td { padding: 12px 16px 12px 0; border-bottom: 1px solid #1e1e30; color: #d1d5db; vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+    .method { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 4px; font-family: monospace; }
+    .get { background: #1e3a5f; color: #60a5fa; }
+    .post { background: #14532d; color: #4ade80; }
+    .put { background: #451a03; color: #fb923c; }
+    .delete { background: #450a0a; color: #f87171; }
+    .path { font-family: monospace; font-size: 13px; color: #e2e8f0; }
+    .auth-tag { font-size: 11px; background: #422006; color: #fb923c; padding: 2px 8px; border-radius: 4px; }
+    .tech-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .tag { font-size: 12px; padding: 5px 12px; border-radius: 6px; background: #1a1a2e; color: #9ca3af; border: 1px solid #2a2a3e; }
+    footer { text-align: center; padding: 32px; color: #4b5563; font-size: 13px; border-top: 1px solid #1e1e30; }
+    footer a { color: #60a5fa; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="badge">&#9679; API live</div>
+    <h1>Game Library & Reviews API</h1>
+    <p class="subtitle">A RESTful API for managing a game library and writing reviews. Built with Python, FastAPI, and SQLite. Supports JWT authentication and full CRUD operations.</p>
+    <div class="buttons">
+      <a class="btn btn-white" href="https://github.com/YOUR_USERNAME/YOUR_REPO" target="_blank">View on GitHub</a>
+      <a class="btn btn-outline" href="http://YOUR_API_URL/docs" target="_blank">Open Swagger UI</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="stats">
+      <div class="stat"><div class="stat-value">11</div><div class="stat-label">Endpoints</div></div>
+      <div class="stat"><div class="stat-value">3</div><div class="stat-label">Entities</div></div>
+      <div class="stat"><div class="stat-value">JWT</div><div class="stat-label">Auth</div></div>
+    </div>
+
+    <section>
+      <h2>Endpoints</h2>
+      <table>
+        <thead><tr><th>Method</th><th>Path</th><th>Description</th><th>Auth</th></tr></thead>
+        <tbody>
+          <tr><td><span class="method post">POST</span></td><td class="path">/auth/register</td><td>Register a new user</td><td>—</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="path">/auth/login</td><td>Login and receive JWT token</td><td>—</td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="path">/games/</td><td>List all games</td><td>—</td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="path">/games/{id}</td><td>Get a game + all its reviews</td><td>—</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="path">/games/</td><td>Add a new game</td><td><span class="auth-tag">JWT</span></td></tr>
+          <tr><td><span class="method put">PUT</span></td><td class="path">/games/{id}</td><td>Update a game</td><td><span class="auth-tag">JWT</span></td></tr>
+          <tr><td><span class="method delete">DEL</span></td><td class="path">/games/{id}</td><td>Delete a game</td><td><span class="auth-tag">JWT</span></td></tr>
+          <tr><td><span class="method get">GET</span></td><td class="path">/reviews/</td><td>List all reviews</td><td>—</td></tr>
+          <tr><td><span class="method post">POST</span></td><td class="path">/reviews/</td><td>Post a review for a game</td><td><span class="auth-tag">JWT</span></td></tr>
+          <tr><td><span class="method put">PUT</span></td><td class="path">/reviews/{id}</td><td>Edit your own review</td><td><span class="auth-tag">JWT</span></td></tr>
+          <tr><td><span class="method delete">DEL</span></td><td class="path">/reviews/{id}</td><td>Delete your own review</td><td><span class="auth-tag">JWT</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>About the project</h2>
+      <p style="color:#9ca3af; line-height:1.8; font-size:14px;">
+        This API was built as a backend project demonstrating layered architecture (routers → services → database), JWT authentication, input validation, and full CRUD across two related entities (Games and Reviews). Protected routes require a Bearer token from <code style="background:#1a1a2e; padding:1px 6px; border-radius:4px; font-size:12px;">/auth/login</code>. Users can only edit or delete their own reviews.
+      </p>
+      <div class="tech-tags">
+        <span class="tag">Python</span>
+        <span class="tag">FastAPI</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">JWT</span>
+        <span class="tag">Pytest</span>
+        <span class="tag">Swagger UI</span>
+        <span class="tag">AWS S3</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Game Library API &mdash; <a href="https://github.com/YOUR_USERNAME/YOUR_REPO">github.com/YOUR_USERNAME/YOUR_REPO</a>
+  </footer>
+</body>
+</html>
